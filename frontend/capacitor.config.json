@@ -1,6 +1,6 @@
 {
-  "appId": "ch.duartesantos.opengym",
-  "appName": "openGym",
+  "appId": "io.github.jatsrahul.oss.gym",
+  "appName": "Gym",
   "webDir": "dist",
   "backgroundColor": "#0c0e12",
   "android": {

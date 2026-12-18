@@ -13,7 +13,8 @@
     "typecheck": "tsc -p .",
     "test:fatigue-probe": "node scripts/fatigue-monotonic-probe.mjs",
     "pdf:check": "node scripts/pdf/render-samples.mjs --out pdf-samples --langs en,de,ar --paper A4,Letter --check",
-    "check:native-localizations": "node scripts/check-native-localizations.mjs"
+    "check:native-localizations": "node scripts/check-native-localizations.mjs",
+    "build:mobile:oss": "VITE_MOBILE=1 VITE_UPDATE_REPO=jatsrahul/open-source-ios-app-gym VITE_OSS_BUNDLE_ID=io.github.jatsrahul.oss.gym VITE_OSS_STORE_SOURCE=https://jatsrahul.github.io/open-source-app-store/source.json VITE_OSS_STORE_PAGE=https://jatsrahul.github.io/open-source-app-store/ npm run build:mobile"
   },
   "license": "AGPL-3.0-or-later",
   "dependencies": {

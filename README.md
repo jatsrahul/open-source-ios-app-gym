@@ -1,3 +1,5 @@
+> **This is Gym, a fork of [openGym](https://github.com/DuarteSantos8/openGym) by Duarte Santos**, packaged as a free iPhone app for the [Open Source App Store](https://github.com/jatsrahul/open-source-app-store) (installed with SideStore or LiveContainer, no App Store, no paid Apple account). What this fork changes, how it is built and released, and the licences: **[oss/README.md](oss/README.md)**. Everything below is openGym's own README.
+
 <div align="center">
 
 <p>

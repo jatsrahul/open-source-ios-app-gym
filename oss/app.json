@@ -1,0 +1,19 @@
+{
+  "name": "Gym",
+  "slug": "gym",
+  "bundleIdentifier": "io.github.jatsrahul.oss.gym",
+  "developerName": "Open Source App Store · based on openGym by Duarte Santos",
+  "subtitle": "Free workout tracker. Your data stays on your iPhone.",
+  "description": "A free, ad-free gym and workout tracker. Plan routines, log sets with a rest timer, see progress charts and personal records, track body weight. Everything is stored only on your iPhone: no account, no server, no tracking. Export everything any time as JSON, or your workouts and body data as CSV, and import from Strong, Hevy, FitNotes and Apple Health weight exports.\n\nBased on openGym by Duarte Santos (AGPL-3.0). Source code: https://github.com/jatsrahul/open-source-ios-app-gym",
+  "category": "lifestyle",
+  "tintColor": "#3B82F6",
+  "minOSVersion": "15.5",
+  "icon": "frontend/ios/App/App/Assets.xcassets/AppIcon.appiconset/AppIcon-512@2x.png",
+  "sourceRepo": "jatsrahul/open-source-ios-app-gym",
+  "upstream": "https://github.com/DuarteSantos8/openGym",
+  "license": "AGPL-3.0-or-later",
+  "privacy": {
+    "NSCameraUsageDescription": "Scan a gym check-in code or record a set.",
+    "NSPhotoLibraryUsageDescription": "Attach a progress photo."
+  }
+}
