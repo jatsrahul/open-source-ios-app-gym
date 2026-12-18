@@ -7,7 +7,7 @@
   "description": "A free, ad-free gym and workout tracker. Plan routines, log sets with a rest timer, see progress charts and personal records, track body weight. Everything is stored only on your iPhone: no account, no server, no tracking. Ask the built-in assistant on any screen to log a set, start or finish a workout, add a note, create a routine or show your progress as charts: it runs on your iPhone (Apple Intelligence, or the store's AI Engine app), asks you to confirm every change and can undo it, and your data never leaves the phone. Export everything any time as JSON, or your workouts and body data as CSV, and import from Strong, Hevy, FitNotes and Apple Health weight exports.\n\nBased on openGym by Duarte Santos (AGPL-3.0). Source code: https://github.com/jatsrahul/open-source-ios-app-gym",
   "category": "lifestyle",
   "tintColor": "#3B82F6",
-  "minOSVersion": "15.5",
+  "minOSVersion": "16.4",
   "icon": "frontend/ios/App/App/Assets.xcassets/AppIcon.appiconset/AppIcon-512@2x.png",
   "sourceRepo": "jatsrahul/open-source-ios-app-gym",
   "upstream": "https://github.com/DuarteSantos8/openGym",

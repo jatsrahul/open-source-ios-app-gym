@@ -112,6 +112,9 @@ export default defineConfig({
   // with VITE_SEASON_CLOCK=1 for screenshots. false everywhere else, so the hook is compiled out.
   define: { __APP_VERSION__: JSON.stringify(appVersion), __SEASON_CLOCK__: JSON.stringify(process.env.VITE_SEASON_CLOCK === '1') },
   plugins: [react(), umami, flavor, swStamp, catalogueMedia],
+  // The shared AI connector lives outside frontend/ (oss/ai-plugin, linked as @oss/ai), so its
+  // import of @capacitor/core must resolve to this app's copy.
+  resolve: { dedupe: ['@capacitor/core'] },
   base: './',
   server: {
     // The Coach's core (payload, validator, prompts, HTTP adapters) lives in ../api/coach/core

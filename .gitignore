@@ -56,3 +56,6 @@ frontend/ios/App/WatchCore/.build/
 /dist/
 .wrangler/
 .taste-skill/
+
+# llama.cpp framework, downloaded at build time by oss/ai-plugin/scripts/fetch-llama.sh
+oss/ai-plugin/ios/Frameworks/

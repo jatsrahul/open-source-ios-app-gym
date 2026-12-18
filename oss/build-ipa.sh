@@ -60,6 +60,8 @@ cp -R build/App.xcarchive/Products/Applications/App.app "$STAGE/Payload/"
 (cd "$STAGE" && zip -qry "$OUT/$SLUG-$VERSION.ipa" Payload)
 rm -rf "$STAGE"
 ls -la "$OUT/$SLUG-$VERSION.ipa"
-echo "IPA=$OUT/$SLUG-$VERSION.ipa" >>"${GITHUB_ENV:-/dev/null}"
-echo "VERSION=$VERSION" >>"${GITHUB_ENV:-/dev/null}"
-echo "SLUG=$SLUG" >>"${GITHUB_ENV:-/dev/null}"
+{
+  echo "IPA=$OUT/$SLUG-$VERSION.ipa"
+  echo "VERSION=$VERSION"
+  echo "SLUG=$SLUG"
+} >>"${GITHUB_ENV:-/dev/null}"
