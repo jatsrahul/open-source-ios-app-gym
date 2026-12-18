@@ -1,4 +1,4 @@
-// Plan > Scan a QR code: the gym check-in's scanner (lib/scan.js: ML Kit in the phone apps,
+// Plan > Scan a QR code: the gym check-in's scanner (lib/scan.js: the in-app camera sheet in the phone apps,
 // components/CameraScan.jsx with jsQR in a browser and the F-Droid build), pointed at openGym's
 // own codes. What it read goes where a tap on the same link would go (lib/scan-route.js): a
 // friend's routine to its preview, a library routine to the import sheet, a sticker link to the

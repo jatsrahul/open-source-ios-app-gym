@@ -59,13 +59,13 @@ describe('install channel', () => {
     caps.setOfflineBuild(false)
   })
 
-  it('the APK and the Play build scan with ML Kit', async () => {
+  it('no build has a native (ML Kit) scanner: every one scans with the in-app camera', async () => {
     let m = await import('./channel.js')
-    expect(await m.nativeScanner()).toBe(true)
+    expect(await m.nativeScanner()).toBe(false)
     vi.resetModules()
     h.answer = { channel: 'play' }
     m = await import('./channel.js')
-    expect(await m.nativeScanner()).toBe(true)
+    expect(await m.nativeScanner()).toBe(false)
   })
 
   it('an older APK without the plugin is a sideloaded one', async () => {

@@ -50,13 +50,11 @@ export async function selfUpdates() {
   return (await getChannel()) === 'sideload'
 }
 
-/** Whether the native (ML Kit) barcode scanner is in this build. The F-Droid build and openGym
- *  Offline leave it out (closed source) and scan with the WebView's camera, like the browser
- *  (lib/scan.js). */
+/** Whether a native barcode scanner is in this build. Never in this fork: Google's ML Kit is left
+ *  out of every build, so the check-in code is scanned with the in-app camera sheet and decoded on
+ *  the phone (components/CameraScan.jsx, lib/scan-web.js). */
 export async function nativeScanner() {
-  if (!MOBILE) return false
-  const c = await getChannel()
-  return c !== 'fdroid' && c !== 'offline'
+  return false
 }
 
 /** Asks the shell once which build this is and sets lib/build-caps.js from it. main.jsx waits

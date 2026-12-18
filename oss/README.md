@@ -47,12 +47,11 @@ They need entitlements that a free Apple ID can't sign.
 
 1. Change the code, then bump `version` in `frontend/package.json`.
 2. Run the checks on the **Cloudflare code runner** first: install, the unit tests (`vitest`),
-   the phone web build (`VITE_MOBILE=1 vite build`), shell and workflow lint. GitHub Actions is
-   never used to find out whether something compiles.
+   the phone web build (`VITE_MOBILE=1 vite build`), shell and workflow lint.
 3. Only when they pass, run **Build and publish app** in the
    [store's repository](https://github.com/jatsrahul/open-source-app-store/actions) with this
    repository's name. The store builds this public code itself, puts the `.ipa` in its releases
-   and updates its feed; no token is stored here. Phones see the update the next time the app or
+   and updates its feed. Phones see the update the next time the app or
    SideStore opens. This repository has no workflows of its own.
 
 ## Licences

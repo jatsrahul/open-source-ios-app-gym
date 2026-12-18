@@ -111,8 +111,7 @@ the source files.
 The gym check-in feature (a saved membership code shown as a QR code or barcode on the phone,
 added by importing a photo or scanning with the camera) uses three third-party packages. All are
 permissively licensed and compatible with openGym's AGPL, and all load on demand: the QR renderer
-and the browser decoder only when a card is shown or scanned, the ML Kit plugin only in the
-Android/iOS app. Barcodes (Code 128, Code 39, EAN-13, EAN-8, UPC-A) are drawn, and read in
+and the decoder only when a card is shown or scanned. Barcodes (Code 128, Code 39, EAN-13, EAN-8, UPC-A) are drawn, and read in
 browsers without a native `BarcodeDetector`, by openGym's own code (`frontend/src/lib/barcode.js`),
 under openGym's license.
 
@@ -156,14 +155,11 @@ Where the browser has a native `BarcodeDetector`, that is tried first and jsQR i
 (with openGym's own reader for barcodes).
 Video frames are decoded in memory and never uploaded or stored.
 
-### Camera scan & photo decode in the app — `@capacitor-mlkit/barcode-scanning`
+### Camera scan & photo decode in the app
 
-In the Android/iOS app, reading a code — from the camera or from an imported photo — uses the
-[**@capacitor-mlkit/barcode-scanning**](https://github.com/capawesome-team/capacitor-mlkit) plugin
-by the Capawesome Team (Robin Genz), a Capacitor wrapper around Google's ML Kit, used under the
-**Apache License 2.0**. openGym pins the `7.x` line to stay on Capacitor 7. The full license text is
-available at <https://www.apache.org/licenses/LICENSE-2.0> and in the package's own `LICENSE` file.
-The decoded string is what openGym keeps; the photo itself is never stored.
+This fork (Open Source App Store) leaves Google's ML Kit out of every build. In the app, reading a
+code from the camera or from an imported photo uses the same in-app decoder as the browser, on the
+phone. The decoded string is what openGym keeps; the photo itself is never stored.
 
 ## Garmin watches: the Connect IQ Mobile SDK
 
