@@ -16,6 +16,12 @@ VERSION="$(node -p "require('$ROOT/frontend/package.json').version")"
 OUT="$ROOT/oss/dist"
 mkdir -p "$OUT"
 
+# The on-device AI plugin (@oss/ai, oss/ai-plugin): when the native plugin brings a script that
+# fetches its llama.cpp sources, it runs before anything installs or builds. The JS-only stub has none.
+if [ -f "$ROOT/oss/ai-plugin/scripts/fetch-llama.sh" ]; then
+  bash "$ROOT/oss/ai-plugin/scripts/fetch-llama.sh"
+fi
+
 cd "$ROOT/frontend"
 npm ci --no-audit --no-fund
 

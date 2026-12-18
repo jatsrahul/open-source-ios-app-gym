@@ -118,6 +118,11 @@ const SettingsRoute = lazyView(() => import('./views/Settings.jsx').then(m => ({
 // The app tour's overlay (components/Tour.jsx): fetched when it opens, never before.
 const loadTour = () => import('./components/Tour.jsx')
 const Tour = lazy(loadTour)
+// Open Source App Store build only (lib/oss-ai-env.js ossAiEnabled): the on-device AI chat's "Ask"
+// button. Written inline on import.meta.env so any other build folds it to null at build time, and
+// neither this chunk nor @oss/ai is part of that build.
+const OSS_AI = import.meta.env.VITE_MOBILE === '1' && !!import.meta.env.VITE_OSS_STORE_SOURCE
+const OssAiLayer = OSS_AI ? lazy(() => import('./components/OssAiLayer.jsx')) : null
 let viewsPrefetched = false
 const prefetchViews = () => {
   if (viewsPrefetched) return
@@ -462,6 +467,8 @@ function Shell() {
       <SyncBanner />
       {/* Open Source App Store build: a newer version in the store's feed (lib/oss-store.js). */}
       {MOBILE && authed && !needsMobileOnboarding && !permSteps && <StoreUpdateBanner hidden={inWorkout || loc.pathname === '/workout'} />}
+      {/* Open Source App Store build: "Ask", the on-device AI chat on every screen (components/OssAiLayer.jsx). */}
+      {OSS_AI && authed && !needsMobileOnboarding && !permSteps && <Suspense fallback={null}><OssAiLayer pathname={loc.pathname} /></Suspense>}
       {!noTabs && <TabBar onStart={startOrPreview} onPick={startPickerSheet} />}
       {!noTabs && authed && <ScrollTopButton off={loc.pathname === '/workout'} path={loc.pathname} />}
       <RestTimer />

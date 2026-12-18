@@ -1,0 +1,81 @@
+/* On-device AI chat (components/OssAiLayer.jsx, OssAiChat.jsx). Store phone build only: this file
+   is part of the lazy chunk that build alone loads. Built on the app's own tokens. */
+
+/* The floating Ask button: above the tab bar and the back-to-top button, at the end edge. */
+#oss-ai-ask{
+  position:fixed;inset-inline-end:max(16px,calc(50vw - 264px));bottom:calc(136px + var(--sab));z-index:44;
+  height:40px;padding:0 14px 0 11px;border-radius:99px;display:inline-flex;align-items:center;gap:6px;
+  background:var(--acc);color:var(--on-acc);font-size:var(--fs-subhead);font-weight:600;letter-spacing:-.008em;
+  box-shadow:0 8px 22px -8px rgba(0,0,0,.55);
+  transition:opacity var(--fast),transform var(--med) var(--ease)
+}
+#oss-ai-ask .icn{font-size:1.125rem}
+#oss-ai-ask:active{transform:scale(var(--press-scale-sm))}
+#oss-ai-ask:focus-visible{outline:2px solid var(--acc-ink);outline-offset:2px}
+/* No tab bar (the workout): it sits low, and above the rest bar while one is docked. */
+body.no-tabbar #oss-ai-ask{bottom:calc(96px + var(--sab))}
+body.resting #oss-ai-ask{bottom:calc(184px + var(--sab))}
+@media (min-width:600px){#oss-ai-ask{inset-inline-end:max(16px,calc(50vw - 540px + var(--pad)))}}
+
+/* The chat sheet: a fixed height with its own scroller and the composer pinned under it. */
+.sheet:has(.oss-ai){height:min(82vh,calc(100dvh - var(--sat) - 8px));display:flex;flex-direction:column;padding-bottom:calc(10px + var(--sab))}
+.oss-ai{display:flex;flex-direction:column;min-height:0;flex:1}
+.oss-ai-hd{display:flex;align-items:center;gap:8px;margin-bottom:8px}
+.oss-ai-hd h3{margin:0;flex:1;display:flex;align-items:center;gap:8px}
+.oss-ai-hd h3 .icn{color:var(--acc-ink)}
+.oss-ai-hd .oss-ai-eng{font-size:var(--fs-caption2);color:var(--label-3);font-weight:500}
+.oss-ai-log{flex:1;min-height:0;overflow-y:auto;overscroll-behavior:contain;padding:4px 0 10px}
+.oss-ai-log .msg{max-width:92%}
+.oss-ai-log .msg.coach{width:100%;max-width:100%}
+.oss-ai-log .msg.coach .bub{align-self:flex-start;max-width:92%}
+.oss-ai-empty{font-size:.875rem;color:var(--label-2);line-height:1.45;padding:6px 2px}
+.oss-ai-unavail{display:flex;flex-direction:column;gap:12px;align-items:flex-start;padding:10px 2px 16px}
+.oss-ai-unavail p{margin:0;color:var(--label-2);font-size:var(--fs-callout);line-height:1.45}
+.oss-ai-sugg{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+
+/* A confirm card: the action in words, then Apply / Edit / Cancel; after it, the outcome and Undo. */
+.oss-ai-card{
+  margin-top:6px;background:var(--surface);border-radius:var(--r-lg);border:1px solid var(--sep-op);
+  padding:12px 14px;display:flex;flex-direction:column;gap:10px;width:100%
+}
+.oss-ai-card[data-state="cancelled"],.oss-ai-card[data-state="undone"]{opacity:.55}
+.oss-ai-say{font-size:var(--fs-callout);line-height:1.4;font-weight:500;letter-spacing:-.008em}
+.oss-ai-res{font-size:var(--fs-footnote);color:var(--label-2);display:flex;align-items:center;gap:6px;line-height:1.4}
+.oss-ai-res .icn{color:var(--green);flex:none}
+.oss-ai-err{font-size:var(--fs-footnote);color:var(--red);line-height:1.4}
+.oss-ai-btns{display:flex;gap:8px}
+.oss-ai-btns .btn{flex:1;font-size:var(--fs-subhead);padding:10px 12px;border-radius:var(--r)}
+.oss-ai-btns .btn.sm{flex:none}
+.oss-ai-form{display:grid;gap:8px}
+.oss-ai-form label{display:grid;gap:3px;font-size:var(--fs-caption);color:var(--label-2)}
+.oss-ai-form input,.oss-ai-form textarea,.oss-ai-form select{
+  font:inherit;font-size:var(--fs-callout);padding:9px 11px;border-radius:var(--r);border:none;outline:none;
+  background:var(--surface-2);color:var(--label)
+}
+.oss-ai-form textarea{min-height:64px;resize:vertical;font-family:ui-monospace,Menlo,monospace;font-size:var(--fs-footnote)}
+.oss-ai-form input:focus,.oss-ai-form textarea:focus{box-shadow:inset 0 0 0 1.5px var(--acc)}
+.oss-ai-skip{font-size:var(--fs-caption);color:var(--label-3);margin-top:4px}
+
+/* Charts and stat cards inside the chat */
+.oss-ai-viz{margin-top:6px;background:var(--surface);border-radius:var(--r-lg);border:1px solid var(--sep-op);padding:12px 12px 10px;width:100%;box-sizing:border-box}
+.oss-ai-viz-h{display:flex;justify-content:space-between;align-items:baseline;gap:8px;margin-bottom:6px}
+.oss-ai-viz-h b{font-size:var(--fs-callout);font-weight:600;letter-spacing:-.01em;text-transform:capitalize}
+.oss-ai-viz-h span{font-size:var(--fs-caption);color:var(--label-2);white-space:nowrap}
+.oss-ai-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:10px}
+.oss-ai-stat{background:var(--surface-2);border-radius:var(--r);padding:9px 10px;min-width:0}
+.oss-ai-stat-v{font-size:var(--fs-callout);font-weight:700;letter-spacing:-.015em;font-variant-numeric:tabular-nums;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.oss-ai-stat-l{font-size:var(--fs-caption2);color:var(--label-2);margin-top:1px}
+.oss-ai-stat-s{font-size:var(--fs-caption2);color:var(--label-3)}
+.oss-ai-weeks{display:grid;gap:6px;margin-top:12px}
+
+/* The message box under the log */
+.oss-ai-compose{display:flex;gap:8px;align-items:flex-end;position:relative;padding-top:6px}
+.oss-ai-compose textarea{
+  flex:1;min-height:44px;resize:none;border-radius:22px;padding:11px 16px;overflow-y:auto;
+  font-size:var(--fs-callout);line-height:1.35;background:var(--surface);color:var(--label);border:none;outline:none;
+  font-family:inherit;letter-spacing:-.008em
+}
+.oss-ai-compose textarea:focus{box-shadow:inset 0 0 0 1.5px var(--acc)}
+.oss-ai-compose textarea::placeholder{color:var(--label-3)}
+.oss-ai-compose .send{flex:none}
+.oss-ai-compose .composer-grow{top:-24px}

@@ -1,7 +1,7 @@
 {
   "name": "opengym-frontend",
   "private": true,
-  "version": "1.4.7",
+  "version": "1.4.8",
   "type": "module",
   "scripts": {
     "dev": "vite",
@@ -14,7 +14,8 @@
     "test:fatigue-probe": "node scripts/fatigue-monotonic-probe.mjs",
     "pdf:check": "node scripts/pdf/render-samples.mjs --out pdf-samples --langs en,de,ar --paper A4,Letter --check",
     "check:native-localizations": "node scripts/check-native-localizations.mjs",
-    "build:mobile:oss": "VITE_MOBILE=1 VITE_UPDATE_REPO=jatsrahul/open-source-ios-app-gym VITE_OSS_BUNDLE_ID=io.github.jatsrahul.oss.gym VITE_OSS_STORE_SOURCE=https://jatsrahul.github.io/open-source-app-store/source.json VITE_OSS_STORE_PAGE=https://jatsrahul.github.io/open-source-app-store/ npm run build:mobile"
+    "build:mobile:oss": "VITE_MOBILE=1 VITE_UPDATE_REPO=jatsrahul/open-source-ios-app-gym VITE_OSS_BUNDLE_ID=io.github.jatsrahul.oss.gym VITE_OSS_STORE_SOURCE=https://jatsrahul.github.io/open-source-app-store/source.json VITE_OSS_STORE_PAGE=https://jatsrahul.github.io/open-source-app-store/ npm run build:mobile",
+    "export:ai-tools": "node scripts/export-ai-tools.mjs"
   },
   "license": "AGPL-3.0-or-later",
   "dependencies": {
@@ -26,6 +27,7 @@
     "@capacitor/local-notifications": "^8.0.0",
     "@capacitor/share": "^8.0.0",
     "@capacitor/splash-screen": "^8.0.2",
+    "@oss/ai": "file:../oss/ai-plugin",
     "jsqr": "^1.4.0",
     "leaflet": "^1.9.4",
     "lean-qr": "^2.7.4",

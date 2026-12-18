@@ -1,0 +1,12 @@
+{
+  "name": "@oss/ai",
+  "version": "0.0.0-stub",
+  "description": "OssAI: the Open Source App Store's on-device AI plugin (contract v1, AI_CONTRACT.md section 3). This is the JS-only stub: every method answers 'unavailable'. The native plugin (Apple Intelligence + llama.cpp) replaces this package at integration.",
+  "type": "module",
+  "main": "src/index.js",
+  "module": "src/index.js",
+  "exports": { ".": "./src/index.js" },
+  "files": ["src"],
+  "sideEffects": false,
+  "license": "AGPL-3.0-or-later"
+}

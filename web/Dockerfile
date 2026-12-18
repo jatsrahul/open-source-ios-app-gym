@@ -14,6 +14,9 @@ FROM --platform=$BUILDPLATFORM node:26-alpine AS build
 # is exactly what made the v1.2.15 web image fail to build.
 WORKDIR /app/frontend
 COPY frontend/package.json frontend/package-lock.json* ./
+# Gym for the Open Source App Store: package.json points @oss/ai at ../oss/ai-plugin (a JS stub), so
+# it has to be there for `npm ci`. Nothing of it reaches this web image's bundle.
+COPY oss/ai-plugin/ /app/oss/ai-plugin/
 # --ignore-scripts: the web image only needs `vite build`, and no postinstall should be able to
 # break it (@capacitor/assets' sharp download once timed out on the shared runners; the icon
 # tool is now run with npx, docs/MOBILE.md, and not installed here).
