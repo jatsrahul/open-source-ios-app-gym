@@ -41,10 +41,7 @@ export default function StoreUpdateBanner({ hidden }) {
       </div>
       <div style={{ display: 'flex', gap: 8, flexWrap: 'wrap', marginTop: 10 }}>
         <button type="button" style={{ ...btn, background: 'var(--acc, #3b82f6)', color: 'var(--on-acc, #fff)' }}
-          onClick={() => openOut(update.links.sidestore)}>{t('Update')}</button>
-        {update.links.livecontainer && <button type="button"
-          style={{ ...btn, background: 'var(--surface-3, rgba(255,255,255,.1))', color: 'inherit' }}
-          onClick={() => openOut(update.links.livecontainer)}>LiveContainer</button>}
+          onClick={() => openOut(update.links.livecontainer || update.links.page)}>{t('Update')}</button>
         <button type="button" style={{ ...btn, background: 'transparent', color: 'inherit', opacity: 0.75 }}
           onClick={later}>{t('Later')}</button>
       </div>

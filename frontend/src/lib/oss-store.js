@@ -21,7 +21,8 @@ export function latestFromFeed(feed, bundleId) {
   return { version: String(v.version), notes: v.localizedDescription || '', ipa: v.downloadURL || null }
 }
 
-/** Where an update can be installed from: SideStore, LiveContainer (with the .ipa), the store page. */
+/** Where an update can be installed from. Apps install only inside LiveContainer (with the .ipa);
+ *  the store page is the fallback. `sidestore` is kept for older callers and is not offered. */
 export function updateLinks(ipa, page = STORE_PAGE) {
   return {
     sidestore: 'sidestore://',
